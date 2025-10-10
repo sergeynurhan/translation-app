@@ -17,7 +17,8 @@ class TranslateService
      */
     public function translate(User $user, array $data): string
     {
-        $translation = Translation::where('source_text', $data['source_text'])
+        $translation = Translation::where('is_approved', true)
+            ->where('source_text', $data['source_text'])
             ->where('source_language', $data['source_language'])
             ->where('target_language', $data['target_language']);
 
@@ -35,8 +36,7 @@ class TranslateService
             'translated_text' => $translatedText
         ], [
             'user_id' => $user->id,
-            'source' => SourceEnum::HUMAN_EDITED,
-            'is_approved' => true,
+            'source' => SourceEnum::GOOGLE_API,
             'last_used_at' => now()
         ]);
 
