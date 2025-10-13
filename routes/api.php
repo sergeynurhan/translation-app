@@ -9,18 +9,18 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::prefix('v1/translate')->group(static function (): void {
-    Route::controller(TranslateInfoController::class)
-        ->middleware(['auth:sanctum'])
-        ->group(static function (): void {
-            Route::get('/', 'translate');
-        });
+// Route::prefix('v1/translate')->group(static function (): void {
+//     Route::controller(TranslateInfoController::class)
+//         ->middleware(['auth:sanctum'])
+//         ->group(static function (): void {
+//             Route::get('/', 'translate');
+//         });
 
-    Route::controller(TranslateCrudController::class)
-        ->middleware(['auth:sanctum'])
-        ->group(static function (): void {
-            Route::put('/{translation}', 'update');
-        });
-});
+//     Route::controller(TranslateCrudController::class)
+//         ->middleware(['auth:sanctum'])
+//         ->group(static function (): void {
+//             Route::put('/{translation}', 'update');
+//         });
+// });
 
-require __DIR__ . '/auth.php';
+// require __DIR__ . '/auth.php';

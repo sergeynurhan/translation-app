@@ -23,6 +23,7 @@ return new class extends Migration
             $table->integer('usage_count')->default(1);
             $table->timestamp('last_used_at');
             $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['source_language', 'target_language']);
             $table->index(['usage_count']);

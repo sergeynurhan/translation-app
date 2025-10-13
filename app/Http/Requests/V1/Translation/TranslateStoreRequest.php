@@ -22,7 +22,7 @@ class TranslateStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'source_text' => ['required'],
+            'source_text' => ['required', 'string'],
             'source_language' => ['required'],
             'target_language' => ['required']
         ];
